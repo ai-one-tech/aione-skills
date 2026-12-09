@@ -30,6 +30,7 @@ skills/
 ### 开发工具
 
 - **[idea-run-to-openidea](./skills/idea-run-to-openidea/SKILL.md)** — 把 IntelliJ IDEA 的 Spring Boot 启动配置（`.run/*.run.xml`）转换成 OpenIDEA 的 `.openidea/run.toml`，内联 env 文件内容，并提醒敏感信息与生产环境风险。
+- **[termgrid-tg](./skills/termgrid-tg/SKILL.md)** — 生成与编辑 TermGrid 的 `.tg` 终端网格配置：新建、增删改格子、调整布局、合并单元格，并按插件 schema 强校验字段格式。
 
 ## 新增 Skill
 
