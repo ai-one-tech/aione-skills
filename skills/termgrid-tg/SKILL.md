@@ -5,6 +5,8 @@ description: 生成、修改 TermGrid（VS Code 插件 TermGrid AiOne）的 .tg 
 
 # TermGrid .tg 配置
 
+插件仓库：<https://github.com/ai-one-tech/aione-termgrid>。字段语义以该仓库的 schema 源码为准。
+
 `.tg` 是 YAML，放在工作区的 `.term-grid/<name>.tg`。扩展用 zod 严格校验：**字段写错会被静默丢弃，类型写错整份配置打不开**。所以所有改动都走 `scripts/tg.py`，它按插件源码的 schema 校验，校验不过就不写文件。
 
 ## 工作流程

@@ -1,6 +1,6 @@
 # .tg 格式参考
 
-来源：aione-termgrid `src/shared/schema.ts`（zod，权威）、`SettingsPanel.tsx`（布局编辑语义）、`TerminalGrid.tsx`（渲染映射）、`executionQueue.ts`（启动顺序）。README 里个别数值（如 delay 0-300）已过时，以本文件为准。
+来源：[aione-termgrid](https://github.com/ai-one-tech/aione-termgrid) `src/shared/schema.ts`（zod，权威）、`SettingsPanel.tsx`（布局编辑语义）、`TerminalGrid.tsx`（渲染映射）、`executionQueue.ts`（启动顺序）。README 里个别数值（如 delay 0-300）已过时，以本文件为准。
 
 ## 文件位置与命名
 

@@ -30,7 +30,8 @@ skills/
 ### 开发工具
 
 - **[idea-run-to-openidea](./skills/idea-run-to-openidea/SKILL.md)** — 把 IntelliJ IDEA 的 Spring Boot 启动配置（`.run/*.run.xml`）转换成 OpenIDEA 的 `.openidea/run.toml`，内联 env 文件内容，并提醒敏感信息与生产环境风险。
-- **[termgrid-tg](./skills/termgrid-tg/SKILL.md)** — 生成与编辑 TermGrid 的 `.tg` 终端网格配置：新建、增删改格子、调整布局、合并单元格，并按插件 schema 强校验字段格式。
+- **[jetbrains-run-to-openidea](./skills/jetbrains-run-to-openidea/SKILL.md)** — 把 PyCharm、GoLand、WebStorm、RustRover、IDEA 等 JetBrains IDE 的运行配置（`.run/*.run.xml`、`.idea/runConfigurations`、`workspace.xml`）转换成 OpenIDEA 的 `.openidea/run.toml`，支持 Spring Boot、Go、Python/Django/Flask、npm、Cargo、Shell，并逐条提示无法转换的部分。
+- **[termgrid-tg](./skills/termgrid-tg/SKILL.md)** — 生成与编辑 [TermGrid](https://github.com/ai-one-tech/aione-termgrid) 的 `.tg` 终端网格配置：新建、增删改格子、调整布局、合并单元格，并按插件 schema 强校验字段格式。
 
 ## 新增 Skill
 

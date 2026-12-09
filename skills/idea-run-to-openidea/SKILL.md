@@ -43,6 +43,15 @@ OpenIDEA 不读 `.idea/workspace.xml` 和 `.run/*.run.xml`，只读 `.openidea/r
 
 固定值：`kind = "spring-boot"`、`debug-adapter = "java-debug"`、`classpath = "${classpath}"`、`command = <JAVA_HOME>/bin/java`（JAVA_HOME 为空时 `command` 也留空）；`id` 由配置名哈希生成（`user:` + 9 位）。
 
+## 安全边界
+
+- **不读取 env 文件内容**：`envFilePaths` 只校验文件存在，把绝对路径写入 `env-files`。
+- **无网络访问**：脚本只用 Python 标准库，不发起任何网络请求。
+- **不执行 run.xml 中的任何内容**：无 `eval`/`exec`/`subprocess`；VM 与程序参数只做字符串拆分后写入 toml。
+- **拒绝 XXE**：解析 XML 前拒绝含 `<!DOCTYPE`/`<!ENTITY` 的文件（IDEA 配置从不使用 DTD），不解析外部实体。
+- **不打印 env 取值**：输出只含配置名、profile、JRE 路径、env 键名。
+- **只写一个文件**：仅写入 `<项目根>/.openidea/run.toml`；`.run/*.run.xml` 视为不可信输入，只读。
+
 ## 限制
 
 - 只处理 `SpringBootApplicationConfigurationType`；Application、Maven、JUnit 等类型跳过。

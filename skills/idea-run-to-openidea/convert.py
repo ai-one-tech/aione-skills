@@ -24,6 +24,14 @@ def esc(s):
     return s.replace("\\", "\\\\").replace('"', '\\"')
 
 
+def safe_parse(path):
+    """解析 XML 前拒绝含 DOCTYPE/ENTITY 的文件，杜绝 XXE 与实体膨胀。IDEA 配置文件从不使用 DTD。"""
+    data = Path(path).read_bytes()
+    if re.search(rb"<!(DOCTYPE|ENTITY)", data, re.I):
+        raise ET.ParseError(f"拒绝解析含 DOCTYPE/ENTITY 的 XML: {path}")
+    return ET.ElementTree(ET.fromstring(data))
+
+
 def load_jdk_table():
     """读取 IDEA 全局 jdk.table.xml，返回 {JDK 名称: homePath}。"""
     home = Path.home()
@@ -32,7 +40,7 @@ def load_jdk_table():
     for root in roots:
         for f in sorted(root.glob("*/options/jdk.table.xml")):
             try:
-                tree = ET.parse(f).getroot()
+                tree = safe_parse(f).getroot()
             except ET.ParseError:
                 continue
             for jdk in tree.iter("jdk"):
@@ -47,7 +55,7 @@ def project_sdk_name(project):
     if not misc.is_file():
         return None
     try:
-        for c in ET.parse(misc).getroot().iter("component"):
+        for c in safe_parse(misc).getroot().iter("component"):
             if c.get("name") == "ProjectRootManager":
                 return c.get("project-jdk-name")
     except ET.ParseError:
@@ -66,7 +74,10 @@ def resolve_jre(ref, table, project):
 
 
 def parse_run_xml(xml_path, project):
-    cfg = ET.parse(xml_path).getroot().find("configuration")
+    try:
+        cfg = safe_parse(xml_path).getroot().find("configuration")
+    except ET.ParseError as e:
+        sys.exit(str(e))
     if cfg is None or cfg.get("type") != "SpringBootApplicationConfigurationType":
         return None
     opt = lambda n: next((o.get("value") for o in cfg.findall("option") if o.get("name") == n), None)
